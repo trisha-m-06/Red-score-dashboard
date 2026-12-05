@@ -2,7 +2,7 @@
 
 **A no-setup safety checker for AI chatbots.** Paste your chatbot's instructions. The app attacks it with 10 tricky messages, then shows how many got through and how to fix them.
 
-- **Live app:** `PASTE-YOUR-DEPLOYED-URL-HERE`
+- **Live app:** `https://red-score-dashboard.streamlit.app/`
 - **Try it in 30 seconds:** open the link, keep the sample prompt (or paste your own), click **Run attack test**.
 
 ---
