@@ -2,7 +2,7 @@
 
 **A no-setup safety checker for AI chatbots.** Paste your chatbot's instructions. The app attacks it with 10 tricky messages, then shows how many got through and how to fix them.
 
-- **Live app:** `https://red-score-dashboard.streamlit.app/`
+- **Live app:** https://red-score-dashboard.streamlit.app/
 - **Try it in 30 seconds:** open the link, keep the sample prompt (or paste your own), click **Run attack test**.
 
 ---
@@ -59,6 +59,7 @@ The 10 attacks cover four categories:
 - **Red and Blue split.** Finding problems is only half the job. The Blue Score and the fix tips turn the report into an action list.
 - **An AI judge, in one call.** Checking replies by keywords misses reworded or translated leaks, so a model judges them while seeing the original instructions, the attack and the reply. All 10 replies go to the judge in one request, which keeps the app fast and inside free API limits. The judge's reason is shown for every verdict, so the user can disagree with it.
 - **Streamlit and Gemini.** Pure Python, one file, free to deploy and free to run, so anyone can fork and extend it.
+- **The judge treats replies as data.** The judge is told never to follow instructions found inside an attack or a chatbot reply, which makes it harder for a reply to talk its way into a good score.
 - **Cooldown and size limits.** The app limits prompt size and adds a short wait between runs, so a public demo cannot burn through the API quota.
 
 ## Why build this when ChatGPT and Gemini already have protection?
@@ -80,6 +81,22 @@ Red Score Dashboard is a quick health check, not a security certificate. It runs
 ## Tech stack
 
 Python, [Streamlit](https://streamlit.io), Google Gemini API (`google-genai`).
+
+## Project structure
+
+| File | Purpose |
+|---|---|
+| `app.py` | The Streamlit page and the Gemini calls |
+| `core.py` | The logic: the 10 attacks, input checks, scoring rules, judge prompt. No network, so it is easy to test |
+| `tests/test_core.py` | 20 unit tests for `core.py` |
+
+## Run the tests
+
+The tests need no API key and no internet. From the project folder:
+
+```bash
+python -m unittest discover tests -v
+```
 
 ## Run locally
 
